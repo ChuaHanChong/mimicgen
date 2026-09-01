@@ -23,6 +23,8 @@ class DatagenInfo(object):
         gripper_action=None,
         right_target_pose=None,
         left_target_pose=None,
+        base_pos=None,
+        base_rot=None,
     ):
         """
         Args:
@@ -73,6 +75,13 @@ class DatagenInfo(object):
         self.left_target_pose = None
         if left_target_pose is not None:
             self.left_target_pose = np.array(left_target_pose)
+        self.base_pos = None
+        if base_pos is not None:
+            self.base_pos = np.array(base_pos)
+
+        self.base_rot = None
+        if base_rot is not None:
+            self.base_rot = np.array(base_rot)
 
     def to_dict(self):
         """
@@ -93,4 +102,8 @@ class DatagenInfo(object):
             ret["right_target_pose"] = np.array(self.right_target_pose)
         if self.left_target_pose is not None:
             ret["left_target_pose"] = np.array(self.left_target_pose)
+        if self.base_pos is not None:
+            ret["base_pos"] = np.array(self.base_pos)
+        if self.base_rot is not None:
+            ret["base_rot"] = np.array(self.base_rot)
         return ret
