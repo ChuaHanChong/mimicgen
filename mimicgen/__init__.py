@@ -12,7 +12,7 @@ except ImportError as e:
     print("Got error: {}".format(e))
 
 try:
-    from mimicgen.env_interfaces.robocasa import *
+    from mimicgen.env_interfaces.robocasa_bimanual import *
 except ImportError as e:
     print("WARNING: robocasa environment interfaces not imported...")
     print("Got error: {}".format(e))
